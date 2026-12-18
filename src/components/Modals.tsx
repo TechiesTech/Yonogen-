@@ -150,7 +150,6 @@ export const CallbackModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
       setIsSubmitting(false);
     }
   };
-
   const currentCountry = DESTINATION_COUNTRIES.find((c) => c.name === formData.country) || DESTINATION_COUNTRIES[0];
   const currentVisa = VISA_SERVICES_LIST.find((v) => v.title === formData.visaService) || VISA_SERVICES_LIST[0];
   const CurrentVisaIcon = currentVisa.icon;
