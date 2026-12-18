@@ -381,7 +381,7 @@ export const NewsletterAndFooterSection: React.FC<{
                   </a>
                 </li>
                 {[
-                  ["Careers", "careers@yologen.in"],
+                  ["Careers", "carrers@yologen.in"],
                   ["General enquiries", "contact@yologen.in"],
                   ["Travel", "travel@yologen.in"],
                   ["Study", "study@yologen.in"],

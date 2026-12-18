@@ -13,6 +13,7 @@ import { VisaServicesSection } from "./components/services/VisaServicesSection";
 import { NewsletterAndFooterSection } from "./components/NewsletterAndFooterSection";
 import { WhatsAppPopup } from "./components/WhatsAppPopup";
 import type { VisaService } from "./data/mockData";
+import { usePageMeta } from "./hooks/usePageMeta";
 
 const Destinations = lazy(() =>
   import("./components/Destinations").then((module) => ({
@@ -100,6 +101,12 @@ export default function App() {
   const [callbackModalOpen, setCallbackModalOpen] = useState(false);
   const [selectedVisa, setSelectedVisa] = useState<VisaService | null>(null);
 
+  usePageMeta({
+    title: "Visa Consultants in India | Study, Work & Migration | YOLOgen",
+    description:
+      "Visa consultancy in India for study, work, visitor, business, and migration visas. Get guidance from YOLOgen Consultant. Call +91 97039 62596.",
+    canonical: "https://yologen.in/",
+  });
   useEffect(() => {
     const source = new URLSearchParams(window.location.search).get("source");
     if (source) sessionStorage.setItem("source", source);

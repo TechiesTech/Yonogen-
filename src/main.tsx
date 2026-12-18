@@ -1,4 +1,4 @@
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App.tsx';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage.tsx';
@@ -6,7 +6,8 @@ import { TermsAndConditionsPage } from './components/TermsAndConditionsPage.tsx'
 import { NotFoundPage } from './components/NotFoundPage.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')!;
+const app = (
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<App />} />
@@ -17,3 +18,9 @@ createRoot(document.getElementById('root')!).render(
     </Routes>
   </BrowserRouter>
 );
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}
