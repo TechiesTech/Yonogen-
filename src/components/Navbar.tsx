@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { Send, Menu, X } from 'lucide-react';
 
@@ -8,10 +8,47 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
   const isHome = location.pathname === '/';
 
   const getNavHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const getDesktopNavClass = (section: string) =>
+    `text-sm relative py-1 transition-colors ${
+      activeSection === section
+        ? "font-semibold text-white after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-white after:rounded-full"
+        : 'font-medium text-white/90 hover:text-white'
+    }`;
+
+  useEffect(() => {
+    if (!isHome) return;
+
+    const sectionIds = ['home', 'about-us', 'study-abroad', 'testimonials', 'contact'];
+    const updateActiveSection = () => {
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+      const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (pageBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const currentSection = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((section): section is HTMLElement => section !== null)
+        .filter((section) => section.getBoundingClientRect().top <= headerBottom + 32)
+        .at(-1);
+
+      setActiveSection(currentSection?.id ?? 'home');
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
+  }, [isHome]);
 
   const handleGetInTouch = () => {
     if (onOpenCounselling) {
@@ -41,24 +78,20 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
           <nav className="hidden lg:flex items-center gap-7">
             <a
               href={getNavHref('#home')}
-              className={`text-sm ${
-                isHome
-                  ? "font-semibold text-white relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-white after:rounded-full"
-                  : "font-medium text-white/90 hover:text-white transition-colors py-1"
-              }`}
+              className={getDesktopNavClass('home')}
             >
               Home
             </a>
-            <a href={getNavHref('#about-us')} className="text-sm font-medium text-white/90 hover:text-white transition-colors py-1">
+            <a href={getNavHref('#about-us')} className={getDesktopNavClass('about-us')}>
               About us
             </a>
-            <a href={getNavHref('#study-abroad')} className="text-sm font-medium text-white/90 hover:text-white transition-colors py-1">
+            <a href={getNavHref('#study-abroad')} className={getDesktopNavClass('study-abroad')}>
               Our Services
             </a>
-            <a href={getNavHref('#testimonials')} className="text-sm font-medium text-white/90 hover:text-white transition-colors py-1">
+            <a href={getNavHref('#testimonials')} className={getDesktopNavClass('testimonials')}>
               Blog
             </a>
-            <a href={getNavHref('#contact')} className="text-sm font-medium text-white/90 hover:text-white transition-colors py-1">
+            <a href={getNavHref('#contact')} className={getDesktopNavClass('contact')}>
               Contact us
             </a>
           </nav>
@@ -95,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
             href={getNavHref('#home')}
             onClick={() => setMobileMenuOpen(false)}
             className={`block px-3 py-2.5 rounded-lg text-sm ${
-              isHome
+              activeSection === 'home'
                 ? "font-bold text-white bg-white/20"
                 : "font-medium text-white/90 hover:bg-white/10"
             }`}
@@ -105,28 +138,28 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
           <a
             href={getNavHref('#about-us')}
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm ${activeSection === 'about-us' ? 'font-bold text-white bg-white/20' : 'font-medium text-white/90 hover:bg-white/10'}`}
           >
             About us
           </a>
           <a
             href={getNavHref('#study-abroad')}
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm ${activeSection === 'study-abroad' ? 'font-bold text-white bg-white/20' : 'font-medium text-white/90 hover:bg-white/10'}`}
           >
             Our Services
           </a>
           <a
             href={getNavHref('#testimonials')}
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm ${activeSection === 'testimonials' ? 'font-bold text-white bg-white/20' : 'font-medium text-white/90 hover:bg-white/10'}`}
           >
             Blog
           </a>
           <a
             href={getNavHref('#contact')}
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm ${activeSection === 'contact' ? 'font-bold text-white bg-white/20' : 'font-medium text-white/90 hover:bg-white/10'}`}
           >
             Contact us
           </a>
