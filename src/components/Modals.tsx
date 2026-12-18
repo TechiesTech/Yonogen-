@@ -127,10 +127,14 @@ export const CallbackModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     setError('');
     try {
+      const source =
+        new URLSearchParams(window.location.search).get('source') ||
+        sessionStorage.getItem('source') ||
+        'Website';
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, source }),
       });
 
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
@@ -146,7 +150,6 @@ export const CallbackModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
       setIsSubmitting(false);
     }
   };
-
   const currentCountry = DESTINATION_COUNTRIES.find((c) => c.name === formData.country) || DESTINATION_COUNTRIES[0];
   const currentVisa = VISA_SERVICES_LIST.find((v) => v.title === formData.visaService) || VISA_SERVICES_LIST[0];
   const CurrentVisaIcon = currentVisa.icon;

@@ -107,6 +107,10 @@ export default function App() {
       "Visa consultancy in India for study, work, visitor, business, and migration visas. Get guidance from YOLOgen Consultant. Call +91 97039 62596.",
     canonical: "https://yologen.in/",
   });
+  useEffect(() => {
+    const source = new URLSearchParams(window.location.search).get("source");
+    if (source) sessionStorage.setItem("source", source);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
