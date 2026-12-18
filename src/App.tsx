@@ -100,6 +100,11 @@ export default function App() {
   const [callbackModalOpen, setCallbackModalOpen] = useState(false);
   const [selectedVisa, setSelectedVisa] = useState<VisaService | null>(null);
 
+  useEffect(() => {
+    const source = new URLSearchParams(window.location.search).get("source");
+    if (source) sessionStorage.setItem("source", source);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
       {/* Navigation */}

@@ -127,10 +127,14 @@ export const CallbackModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     setError('');
     try {
+      const source =
+        new URLSearchParams(window.location.search).get('source') ||
+        sessionStorage.getItem('source') ||
+        'Website';
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, source }),
       });
 
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
