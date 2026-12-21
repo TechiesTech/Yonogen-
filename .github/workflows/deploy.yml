@@ -32,4 +32,4 @@ jobs:
           protocol: ftps
           timeout: 120000
           local-dir: ./dist/
-          server-dir: ./Update deploy workflow
+          server-dir: ./
