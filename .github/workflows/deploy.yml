@@ -1,7 +1,10 @@
 name: Deploy to Hostinger
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -9,18 +12,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Remove these two steps if your site has no build step
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci && npm run build
+          cache: npm
 
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
-          protocol: ftp
-          local-dir: ./dist/        # use ./ for plain HTML/PHP
-          server-dir: public_html/
+          protocol: ftps
+          timeout: 120000
+          local-dir: ./dist/
+          server-dir: ./Update deploy workflow
