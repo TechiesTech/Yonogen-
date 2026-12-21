@@ -23,13 +23,12 @@ jobs:
           npm run build
 
       - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: burnett01/rsync-deployments@7.0.1
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftps
-          timeout: 120000
-          local-dir: ./dist/
-          server-dir: ./
+          switches: -avzr
+          path: dist/
+          remote_path: /home/u806087934/domains/yologen.in/public_html/
+          remote_host: 217.21.84.10
+          remote_port: 65002
+          remote_user: u806087934
+          remote_key: ${{ secrets.SSH_PRIVATE_KEY }}
