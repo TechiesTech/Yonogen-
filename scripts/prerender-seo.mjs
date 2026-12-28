@@ -102,6 +102,30 @@ try {
       canonical: 'https://yologen.in/terms-and-conditions',
     },
     {
+      path: '/blogs',
+      output: path.join(distDir, 'blogs', 'index.html'),
+      title: 'Visa & Work Abroad Blogs | YOLOgen Consultant',
+      description:
+        'Read practical guides on work visas, overseas jobs, study abroad and international migration from YOLOgen Consultant.',
+      canonical: 'https://yologen.in/blogs',
+    },
+    {
+      path: '/blogs/work-visa-requirements-for-indians-2027',
+      output: path.join(distDir, 'blogs', 'work-visa-requirements-for-indians-2027', 'index.html'),
+      title: 'Work Visa Requirements for Indians in 2027: Documents & Guide',
+      description:
+        'Explore 2027 work visa requirements for Indians, including documents, eligibility and application steps for the UK, Canada, Australia, Germany and the USA.',
+      canonical: 'https://yologen.in/blogs/work-visa-requirements-for-indians-2027',
+    },
+    {
+      path: '/blogs/student-visa-documents-checklist-for-indians',
+      output: path.join(distDir, 'blogs', 'student-visa-documents-checklist-for-indians', 'index.html'),
+      title: 'Student Visa Documents Checklist for Indians in 2027',
+      description:
+        'Student visa checklist for Indians in 2027: documents, proof of funds and fees for the USA, UK, Canada, Australia and Germany.',
+      canonical: 'https://yologen.in/blogs/student-visa-documents-checklist-for-indians',
+    },
+    {
       path: '/__not-found__',
       output: path.join(distDir, '404.html'),
       title: 'Page Not Found | YOLOgen Consultant',

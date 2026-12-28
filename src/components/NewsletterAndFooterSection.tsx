@@ -178,7 +178,7 @@ export const NewsletterAndFooterSection: React.FC<{
                 </li>
                 <li>
                   <a
-                    href="#testimonials"
+                    href="/blogs"
                     className="hover:text-amber-600 transition-colors"
                   >
                     Blogs

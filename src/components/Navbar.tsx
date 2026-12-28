@@ -88,9 +88,9 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
             <a href={getNavHref('#study-abroad')} className={getDesktopNavClass('study-abroad')}>
               Our Services
             </a>
-            <Link to="/blogs" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <a href="/blogs" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Blog
-            </Link>
+            </a>
             <a href={getNavHref('#contact')} className={getDesktopNavClass('contact')}>
               Contact us
             </a>
@@ -149,8 +149,8 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
           >
             Our Services
           </a>
-          <Link
-            to="/blogs"
+          <a
+            href="/blogs"
             onClick={() => setMobileMenuOpen(false)}
             className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
           >
