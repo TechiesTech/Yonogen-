@@ -11,6 +11,7 @@ import { HeroSection } from "./components/hero/HeroSection";
 import { WhoWeAreSection } from "./components/about/WhoWeAreSection";
 import { VisaServicesSection } from "./components/services/VisaServicesSection";
 import { NewsletterAndFooterSection } from "./components/NewsletterAndFooterSection";
+import { BlogHighlightsSection } from "./components/BlogHighlightsSection";
 import { WhatsAppPopup } from "./components/WhatsAppPopup";
 import type { VisaService } from "./data/mockData";
 import { usePageMeta } from "./hooks/usePageMeta";
@@ -129,6 +130,9 @@ export default function App() {
 
         {/* Visa services */}
         <VisaServicesSection onSelectVisa={(visa) => setSelectedVisa(visa)} />
+
+        {/* Blog articles */}
+        <BlogHighlightsSection />
 
         {/* Job opportunities */}
         <DeferredSection placeholderHeight={650}>

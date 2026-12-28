@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
   useEffect(() => {
     if (!isHome) return;
 
-    const sectionIds = ['home', 'about-us', 'study-abroad', 'testimonials', 'contact'];
+    const sectionIds = ['home', 'about-us', 'study-abroad', 'blogs', 'contact'];
     const updateActiveSection = () => {
       const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
       const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
             <a href={getNavHref('#study-abroad')} className={getDesktopNavClass('study-abroad')}>
               Our Services
             </a>
-            <a href="/blogs" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <a href={getNavHref('#blogs')} className={getDesktopNavClass('blogs')}>
               Blog
             </a>
             <a href={getNavHref('#contact')} className={getDesktopNavClass('contact')}>
@@ -150,12 +150,12 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ onOpenCounselling }) 
             Our Services
           </a>
           <a
-            href="/blogs"
+            href={getNavHref('#blogs')}
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-white/90 hover:bg-white/10"
+            className={`block px-3 py-2.5 rounded-lg text-sm ${activeSection === 'blogs' ? 'font-bold text-white bg-white/20' : 'font-medium text-white/90 hover:bg-white/10'}`}
           >
             Blog
-          </Link>
+          </a>
           <a
             href={getNavHref('#contact')}
             onClick={() => setMobileMenuOpen(false)}

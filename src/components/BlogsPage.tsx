@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Clock3 } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { CallbackModal } from "./Modals";
+import { BlogArticlePopup, type BlogArticlePreview } from "./BlogArticlePopup";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export const BlogsPage: React.FC = () => {
   const [callbackModalOpen, setCallbackModalOpen] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState<BlogArticlePreview | null>(null);
 
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   usePageMeta({
     title: "Visa & Work Abroad Blogs | YOLOgen Consultant",
     description:
@@ -31,40 +34,85 @@ export const BlogsPage: React.FC = () => {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <article className="grid lg:grid-cols-[1.05fr_1fr] rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
-          <div className="bg-gradient-to-br from-[#f8f0ff] to-[#ead5ff] min-h-72 lg:min-h-[420px] p-8 sm:p-12 flex items-center">
-            <div className="max-w-lg">
-              <span className="inline-flex px-3 py-1.5 rounded-full bg-white text-[#710bd3] text-xs font-bold border border-[#e3c2ff]">
-                Work Visa
-              </span>
-              <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold leading-tight text-slate-900">
-                Work Visa Requirements for Indians in 2027
-              </h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">
-                Documents, eligibility and application steps for the UK, Canada, Australia, Germany and the USA.
-              </p>
-            </div>
-          </div>
-          <div className="p-7 sm:p-10 flex flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 font-medium">
-              <span className="inline-flex items-center gap-1.5"><CalendarDays className="w-4 h-4" /> 28 Dec 2026</span>
-              <span className="inline-flex items-center gap-1.5"><Clock3 className="w-4 h-4" /> 12 min read</span>
-            </div>
-            <p className="mt-5 text-slate-700 leading-relaxed">
-              Planning to work abroad in 2027? Use this complete country-wise guide to understand visa categories,
-              document checklists and the general application process.
-            </p>
-            <Link
-              to="/blogs/work-visa-requirements-for-indians-2027"
-              className="mt-7 inline-flex items-center justify-center gap-2 self-start px-6 py-3 rounded-full bg-[#8408FC] text-white text-sm font-bold hover:bg-[#700bd8] transition-colors"
-            >
-              Read article <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </article>
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <BlogCard
+            category="Student Visa"
+            title="Student Visa Documents Checklist for Indians in 2027"
+            summary="Documents, proof of funds and visa fees for studying in the USA, UK, Canada, Australia and Germany."
+            date="28 Dec 2026"
+            readTime="10 min read"
+            to="/blogs/student-visa-documents-checklist-for-indians"
+            image="https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200/v1791471195/student-visa-student_metmms.png"
+            imageAlt="Students celebrating graduation"
+            onRead={(article) => setSelectedArticle(article)}
+          />
+          <BlogCard
+            category="Work Visa"
+            title="Work Visa Requirements for Indians in 2027"
+            summary="Documents, eligibility and application steps for the UK, Canada, Australia, Germany and the USA."
+            date="28 Dec 2026"
+            readTime="12 min read"
+            to="/blogs/work-visa-requirements-for-indians-2027"
+            image="https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200/v1791471195/worker-visa-worker_chpck4.png"
+            imageAlt="Professionals collaborating at work"
+            onRead={(article) => setSelectedArticle(article)}
+          />
+        </div>
       </main>
 
       {callbackModalOpen && <CallbackModal isOpen={callbackModalOpen} onClose={() => setCallbackModalOpen(false)} />}
+      {selectedArticle && <BlogArticlePopup article={selectedArticle} onClose={() => setSelectedArticle(null)} />}
     </div>
   );
 };
+
+function BlogCard({
+  category,
+  title,
+  summary,
+  date,
+  readTime,
+  to,
+  image,
+  imageAlt,
+  onRead,
+}: {
+  category: string;
+  title: string;
+  summary: string;
+  date: string;
+  readTime: string;
+  to: string;
+  image: string;
+  imageAlt: string;
+  onRead: (article: BlogArticlePreview) => void;
+}) {
+  return (
+    <article className="flex flex-col rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+      <div className="relative h-52">
+        <img src={image} alt={imageAlt} className="h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
+        <div className="absolute inset-x-6 bottom-5">
+          <span className="inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#710bd3]">
+            {category}
+          </span>
+          <h2 className="mt-3 text-xl font-extrabold leading-tight text-white sm:text-2xl">{title}</h2>
+        </div>
+      </div>
+      <div className="p-7 sm:p-9 flex flex-1 flex-col">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 font-medium">
+          <span className="inline-flex items-center gap-1.5"><CalendarDays className="w-4 h-4" /> {date}</span>
+          <span className="inline-flex items-center gap-1.5"><Clock3 className="w-4 h-4" /> {readTime}</span>
+        </div>
+        <p className="mt-5 text-slate-700 leading-relaxed flex-1">{summary}</p>
+        <button
+          type="button"
+          onClick={() => onRead({ title, href: to })}
+          className="mt-7 inline-flex items-center justify-center gap-2 self-start px-6 py-3 rounded-full bg-[#8408FC] text-white text-sm font-bold hover:bg-[#700bd8] transition-colors"
+        >
+          Read article <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+    </article>
+  );
+}

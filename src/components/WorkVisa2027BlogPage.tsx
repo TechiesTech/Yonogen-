@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, CheckCircle2, Clock3, ExternalLink } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { CallbackModal } from "./Modals";
@@ -20,7 +20,11 @@ const faqs = [
 
 export const WorkVisa2027BlogPage: React.FC = () => {
   const [callbackModalOpen, setCallbackModalOpen] = useState(false);
-  useEffect(() => window.scrollTo(0, 0), []);
+  const [searchParams] = useSearchParams();
+  const isEmbedded = searchParams.get("embedded") === "true";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   usePageMeta({
     title: "Work Visa Requirements for Indians in 2027: Documents & Guide",
     description: "Explore 2027 work visa requirements for Indians, including documents, eligibility and application steps for the UK, Canada, Australia, Germany and the USA.",
@@ -29,12 +33,14 @@ export const WorkVisa2027BlogPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 font-sans">
-      <Navbar onOpenCounselling={() => setCallbackModalOpen(true)} />
+      {!isEmbedded && <Navbar onOpenCounselling={() => setCallbackModalOpen(true)} />}
       <header className="bg-gradient-to-br from-[#8408FC] to-[#5e09aa] text-white px-4 py-14 sm:py-20">
         <div className="max-w-4xl mx-auto">
-          <Link to="/blogs" className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
-            <ArrowLeft className="w-4 h-4" /> All blogs
-          </Link>
+          {!isEmbedded && (
+            <Link to="/blogs" className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
+              <ArrowLeft className="w-4 h-4" /> All blogs
+            </Link>
+          )}
           <p className="mt-8 inline-flex px-3 py-1.5 rounded-full bg-white/12 border border-white/20 text-xs font-bold">Work Visa</p>
           <h1 className="mt-5 text-3xl sm:text-5xl font-extrabold leading-tight">
             Work Visa Requirements for Indians in 2027
@@ -157,6 +163,18 @@ export const WorkVisa2027BlogPage: React.FC = () => {
             ))}
           </div>
 
+          <h2>Official references</h2>
+          <ul>
+            <li><a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener noreferrer">UK Skilled Worker visa <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026" target="_blank" rel="noopener noreferrer">UK immigration rule changes for 2027 <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-outside.html" target="_blank" rel="noopener noreferrer">Canada work permits <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://www.canada.ca/en/employment-social-development/services/foreign-workers/refusal.html" target="_blank" rel="noopener noreferrer">Canada low-wage LMIA restrictions <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482" target="_blank" rel="noopener noreferrer">Australia Skills in Demand visa (subclass 482) <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://www.make-it-in-germany.com/en/visa-residence/types/work-qualified-professionals" target="_blank" rel="noopener noreferrer">Germany work visa for qualified professionals <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html" target="_blank" rel="noopener noreferrer">US temporary worker visas <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+            <li><a href="https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations" target="_blank" rel="noopener noreferrer">USCIS H-1B updates <ExternalLink className="inline w-3.5 h-3.5" /></a></li>
+          </ul>
+
           <h2>Conclusion</h2>
           <p>Applying for a work visa from India in 2027 requires careful planning, the correct visa category and accurate supporting documents. The UK, Canada, Australia, Germany and the USA each have different employer and applicant requirements. Prepare early and verify official guidance before applying.</p>
           <div className="mt-8 rounded-2xl bg-gradient-to-r from-[#8408FC] to-[#5e09aa] p-7 text-white">
@@ -180,7 +198,9 @@ export const WorkVisa2027BlogPage: React.FC = () => {
         .article-copy ul { list-style: disc; }
         .article-copy ol { list-style: decimal; }
         .article-copy li { margin: .45rem 0; padding-left: .25rem; }
-        .article-copy a { color: #710bd3; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        .article-copy a { color: #0645ad; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .article-copy a:visited { color: #0b0080; }
+        .article-copy a:hover { color: #3366cc; }
       `}</style>
     </div>
   );
