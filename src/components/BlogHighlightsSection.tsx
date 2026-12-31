@@ -11,8 +11,8 @@ const articles = [
       "Documents, proof of funds and visa fees for studying in the USA, UK, Canada, Australia and Germany.",
     readTime: "10 min read",
     href: "/blogs/student-visa-documents-checklist-for-indians",
-    image: "https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200/v1791471195/student-visa-student_metmms.png",
-    imageAlt: "Students celebrating graduation",
+    image: "https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200,c_scale/v1791485934/photo-1498307833015-e7b400441eb8_tyalhb.avif",
+    imageAlt: "European canal city representing study abroad",
   },
   {
     category: "Work Visa",
@@ -21,8 +21,8 @@ const articles = [
       "Documents, eligibility and application steps for the UK, Canada, Australia, Germany and the USA.",
     readTime: "12 min read",
     href: "/blogs/work-visa-requirements-for-indians-2027",
-    image: "https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200/v1791471195/worker-visa-worker_chpck4.png",
-    imageAlt: "Professionals collaborating at work",
+    image: "https://res.cloudinary.com/droqi9jl3/image/upload/f_auto,q_auto,w_1200,c_scale/v1791485837/photo-1506012787146-f92b2d7d6d96_z6w6lz.avif",
+    imageAlt: "Airplane wing at sunset representing an overseas work journey",
   },
 ];
 
